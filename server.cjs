@@ -25,7 +25,7 @@ const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://localhost');
  if(!['GET','POST'].includes(req.method))return send(405,{});
  if(req.headers.origin&&new URL(req.headers.origin).host!==req.headers.host)return send(403,{});
- if(url.pathname==='/'&&req.method==='GET'){res.writeHead(200,{'content-type':'text/html;charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer'});return fs.createReadStream(path.join(__dirname,'index.html')).pipe(res)}
+ if(url.pathname==='/'&&req.method==='GET'){res.writeHead(200,{'content-type':'text/html;charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer'});const html=await fs.promises.readFile(path.join(__dirname,'index.html'),'utf8');return res.end(html.replace('<head>','<head><meta name="pass-it-on-local-api" content="1">'))}
  const route=/^\/api\/(books|[0-9a-f]{32})(\/marks)?$/.exec(url.pathname);
  if(!route)return send(404,{});
  let data;
