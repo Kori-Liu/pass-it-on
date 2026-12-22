@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://Kori-Liu.github.io/pass-it-on/sitemap.xml
